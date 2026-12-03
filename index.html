@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>compte epargne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body >
+    <header>
+    <h1>Tableau de compte d'épargne</h1>
+    <p>Ajoute les opérations : le tableau et les intérêts se calculent automatiquement.</p>
+    </header>
+    <main>
+      <h2>Paramètres du compte</h2>
+      <section class="panel">
+      <div class="Paramètres">
+        <label>Solde initial (TND)
+          <input id="soldeInitial" type="number" min="0" step="0.001" value="0">
+        </label>
+        <label>
+            Taux annuel d'intérêt (%)
+            <input id="tauxInteret" type="number" min="0" step="0.01">
+
+            <div id="containerTaux"></div>
+
+            <button type="button" id="btnAjouterTaux">
+                  + Ajouter un taux
+            </button>
+          </label>
+        <label>Taux de retenue (%)
+          <input id="tauxRetenue" type="number" min="0" max="100" step="0.01" value="20">
+        </label>
+        <label>jours de valeurs pour versement
+          <input id="joursValeurVersement" type="number" step="1" value="0">
+        </label>
+        <label>jours de valeurs pour retrait
+          <input id="joursValeurRetrait" type="number" step="1" value="0">
+        </label>
+        <label>Date de fin de période
+          <input id="dateFinPeriode" type="date">
+        </label>
+        <label>conventiondel'année
+          <select id="conventionAnnee">
+            <option value="360">360 jours</option>
+            <option value="365">365 jours</option>
+          </select>
+        </label>
+      </div>
+      <h2>Jours non ouvrables en Tunisie</h2>
+      <p class="note">Le samedi, le dimanche et les jours fériés ajoutés ci-dessous sont ignorés pour calculer la date de valeur. Les jours fériés fixes sont préremplis.</p>
+      <div class="joursfériés">
+        <label>Jours fériés 
+          <textarea id="joursFeries" rows="7"></textarea>
+        </label>
+      </div>
+      <h2>Ajouter une opération</h2>
+      <form id="operationForm">
+        <label>Libellé
+          <input id="label" type="text" placeholder="Dépot en espèces" required>
+        </label>
+        <label>Date d'opération
+          <input id="operationDate" type="date" required>
+        </label>
+        <label>Date de valeur calculée automatiquement
+          <input id="valueDate" type="date" readonly>
+        </label>
+        <label>Type
+          <select id="type">
+            <option value="deposit">Versement (crédit)</option>
+            <option value="withdrawal">Retrait (débit)</option>
+          </select>
+        </label>
+        <label>Montant (TND)
+          <input id="amount" type="number" min="0.001" step="0.001" required>
+        </label>
+        <button type="submit">Ajouter au tableau</button>
+      </form>
+      </section>
+      <section class="panel">
+      <div class="remplissagetableaux">
+        <h2>Tableau de compte</h2>
+        <button id="clearBtn" class="secondary" type="button">Effacer les opérations</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Source</th><th>Dop</th><th>Dv</th><th>D</th><th>C</th>
+              <th>SD</th><th>SC</th><th>NjC</th><th>TxC</th><th>NC</th>
+              <th>IC brut</th><th>Tx imp.</th><th>Impôt</th><th>IC net</th><th>Cap. IC</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+          <tfoot id="tableFoot"></tfoot>
+        </table>
+      </div>
+      <div class="summary" id="summary"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+
+    
+
+</body>
+</html>

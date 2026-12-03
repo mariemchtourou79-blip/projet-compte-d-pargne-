@@ -1,0 +1,110 @@
+
+body { 
+    margin:0; background:#F8F4ED; color:#202b3c; font-family:Arial, sans-serif;
+ }
+header { 
+    background:#641F32; color:#D8B7AE; padding:26px 5%;
+ }
+ h1{
+    margin:0 0 8px;
+ }
+ header p {
+     margin:0; color:#E9DDCC; 
+}
+main { 
+    width: min(1500px, 96%); margin:24px auto; 
+}
+.panel { 
+    background:#E9DDCC; border-radius:14px; padding:22px; margin-bottom:20px; box-shadow:0 4px 18px #A64B5D;
+ }
+ h2 { 
+    margin-top:0; color:#641F32; font-size:1.2rem;
+ }
+ .Paramètres{ 
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; align-items:end; 
+}
+label { 
+    display:flex; flex-direction:column; gap:7px; font-size:.9rem; font-weight:600; 
+}
+input, select { 
+    width:100%; border:1px solid #D8B7AE; border-radius:8px; padding:10px; font:inherit; background:#D8B7AE;
+ }
+button {
+     border:0; border-radius:8px; padding:11px 16px; background:#A64B5D; color:white; font-weight:700; cursor:pointer; }
+button:hover { 
+    background:#174b84;
+ }
+.secondary { 
+    background:#A64B5D;
+ }
+.note { 
+    color:#302923; font-size:.88rem; line-height:1.5; margin-bottom:0; 
+}
+.remplissagetableaux { 
+    display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; 
+}
+.table-wrap { 
+    overflow-x:auto; 
+}
+table { 
+    border-collapse:collapse; width:100%; min-width:1250px; font-size:13px;
+ }
+th { 
+    background:#F8F4ED; color:#641F32; white-space:nowrap;
+ }
+th, td { 
+    border:1px solid #641F32; padding:9px 10px; text-align:right;
+ }
+th:first-child, td:first-child { text-align:left; }
+tbody tr:nth-child(even) { background:#D8B7AE; }
+tr.capitalization { background:#D8B7AE; font-weight:600; }
+tfoot { background:#e9f3e8; font-weight:700; }
+.summary { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+.summary div { background:#edf4ff; padding:12px 16px; border-radius:9px; }
+.summary strong { color:#17365d; }
+@media(max-width:600px) { header { padding:20px; } .panel { padding:16px; } }
+.joursFeries {
+    max-width: 520px;
+}
+
+textarea {
+    width: 100%;
+    resize: vertical;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    font: inherit;
+    background: #F8F4ED;
+    color: #641F32;
+}
+* {
+    box-sizing: border-box;
+}
+
+.Paramètres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+
+#containerTaux {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+
+#btnAjouterTaux {
+    width: 100%;
+}
+
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
+}
